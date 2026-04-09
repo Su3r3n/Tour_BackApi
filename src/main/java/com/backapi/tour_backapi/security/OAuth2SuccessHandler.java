@@ -1,6 +1,5 @@
 package com.backapi.tour_backapi.security;
 
-import com.backapi.tour_backapi.entity.Tourist;
 import com.backapi.tour_backapi.entity.User;
 import com.backapi.tour_backapi.enums.AuthProvider;
 import com.backapi.tour_backapi.enums.UserRole;
