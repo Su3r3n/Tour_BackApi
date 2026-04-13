@@ -17,8 +17,8 @@ public class Watcher {
     private String name;
 
     @ManyToOne(fetch =  FetchType.LAZY)
-    @JoinColumn(name = "assigned_location_id")
-    private Location assignedLocation;
+    @JoinColumn(name = "locations")
+    private Location watcher_assigned_locations;
 
 
 }

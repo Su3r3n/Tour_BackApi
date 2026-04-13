@@ -31,7 +31,7 @@ public class Visit {
     private TouristProfile profile;
 
     @Column
-    private LocalDateTime timestamp;
+    private LocalDateTime entryTime;
 
 
     private int peopleCount;

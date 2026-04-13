@@ -20,6 +20,8 @@ public abstract class User {
     @Column(unique = true, nullable = false)
     private String email;
 
+    private String name;
+
     private String password;
 
     // Поле для будущего — сюда запишем ПИН после проверки паспорта

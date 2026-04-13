@@ -8,16 +8,17 @@ import org.antlr.v4.runtime.misc.NotNull;
 import org.springframework.lang.NonNull;
 
 @Entity
+@Table(name = "vehicles")
 @Getter
 @Setter
-@Table(name = "vehicles")
+
 public class Vehicle {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(unique = true)
-    private String plate_number;
+    private String plateNumber;
 
     @Column
     private String model;

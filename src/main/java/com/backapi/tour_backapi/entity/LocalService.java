@@ -22,5 +22,7 @@ public class LocalService {
 
     private BigDecimal price;
 
+    private ServiceType type;
+
     private Boolean isAvailable;
 }

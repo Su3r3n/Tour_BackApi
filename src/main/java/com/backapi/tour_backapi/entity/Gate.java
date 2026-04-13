@@ -17,7 +17,7 @@ public class Gate {
 
     @ManyToOne(fetch = FetchType.LAZY) // Указываем связь
     @JoinColumn(name = "location_id")   // Указываем имя колонки в БД
-    private Location location;
+    private Location gate_location;
 
     private String name;
 

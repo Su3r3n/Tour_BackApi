@@ -22,9 +22,9 @@ public class Location {
     @Column(unique = true)
     private String address;
 
-    @OneToMany(mappedBy = "locations")
+    @OneToMany(mappedBy = "gate_location")
     private List<Gate> gates;
 
-    @OneToMany(mappedBy = "locations")
+    @OneToMany(mappedBy = "watcher_assigned_locations")
     private List<Watcher> watchers;
 }
