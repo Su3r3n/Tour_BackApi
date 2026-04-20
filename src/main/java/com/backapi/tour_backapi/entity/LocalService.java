@@ -11,10 +11,7 @@ import java.math.BigDecimal;
 @Getter
 @Setter
 @Table(name = "local_services")
-public class LocalService {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
+public class LocalService extends BaseEntity {
 
     private String providerName;
 
