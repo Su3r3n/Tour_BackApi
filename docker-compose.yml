@@ -1,38 +1,30 @@
-version: '3.8'
+version: "3.9"
 
 services:
   postgres:
-    image: postgres:15-alpine
-    container_name: nomad_core_db
+    image: postgres:16
+    container_name: tour_postgres
+    restart: always
     environment:
-      POSTGRES_DB: nomad_core
-      POSTGRES_USER: nomad_user
-      POSTGRES_PASSWORD: nomad_pass
+      POSTGRES_DB: tour_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U nomad_user -d nomad_core"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      - pgdata:/var/lib/postgresql/data
 
   app:
     build: .
-    container_name: nomad_core_app
+    container_name: tour_backend
     depends_on:
-      postgres:
-        condition: service_healthy
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/nomad_core
-      SPRING_DATASOURCE_USERNAME: nomad_user
-      SPRING_DATASOURCE_PASSWORD: nomad_pass
+      - postgres
     ports:
       - "8080:8080"
-    volumes:
-      - ./uploads:/app/uploads
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/tour_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
 
 volumes:
-  postgres_data:
+  pgdata:
